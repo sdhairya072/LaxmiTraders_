@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin | LAXMI TRADERS</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--cyan:#24a6c7;--ink:#182536;--muted:#6c7b8b;--line:#e5ebf1;--bg:#f4f7fa;--white:#fff;--green:#15966a;--amber:#c98216;--red:#d14e4e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:250px;background:var(--navy);color:#d8e4ef;padding:24px 16px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 28px;color:#fff;font-weight:800;font-size:20px;letter-spacing:.2px}.brand-mark{width:35px;height:35px;border-radius:10px;background:linear-gradient(135deg,#36c0d7,#1769aa);display:grid;place-items:center;font-size:19px}.nav-label{font-size:10px;letter-spacing:1.5px;color:#8297ab;padding:15px 12px 8px;font-weight:700}.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:#c5d3df;text-align:left;margin:2px 0;font-size:13px}.nav button:hover,.nav button.active{background:#203c57;color:white}.nav button.active{box-shadow:inset 3px 0 #36c0d7}.nav .ico{width:19px;text-align:center;font-size:16px}.sidebar-foot{margin-top:auto;border-top:1px solid #294158;padding:17px 10px 0;font-size:11px;color:#91a5b7;line-height:1.6}.main{flex:1;min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:5}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink)}.top-right{display:flex;align-items:center;gap:17px}.search{border:1px solid var(--line);border-radius:8px;padding:9px 12px;width:220px;font-size:12px;outline:none}.avatar{width:34px;height:34px;border-radius:50%;background:#d9eff7;color:#1769aa;display:grid;place-items:center;font-weight:800;font-size:12px}.content{padding:28px 32px;max-width:1500px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}.eyebrow{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.page-head h1{font-size:25px;margin:6px 0}.sub{font-size:13px;color:var(--muted)}.primary,.secondary{border:0;border-radius:8px;padding:10px 15px;font-size:12px;font-weight:700}.primary{background:var(--blue);color:#fff}.primary:hover{background:#0f568e}.secondary{background:#fff;border:1px solid var(--line);color:var(--ink)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:12px}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:33px;height:33px;border-radius:9px;background:#eaf4fb;display:grid;place-items:center;color:var(--blue);font-size:16px}.stat-value{font-size:25px;font-weight:800;margin:13px 0 5px}.trend{font-size:11px;color:var(--green)}.muted{color:var(--muted)}.grid-two{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-bottom:18px}.panel{padding:19px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.panel h3{font-size:14px;margin:0}.panel-head small{font-size:11px;color:var(--muted)}.chart{height:190px;display:flex;align-items:end;gap:12px;padding:12px 5px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 46px,#edf1f5 47px)}.bar-wrap{height:100%;flex:1;display:flex;align-items:end;justify-content:center;position:relative}.bar{width:min(28px,70%);border-radius:5px 5px 0 0;background:linear-gradient(180deg,#39b7d0,#1769aa);min-height:8px}.month-labels{display:flex;justify-content:space-around;padding-top:8px;color:var(--muted);font-size:10px}.activity{display:grid;gap:15px}.activity-item{display:flex;gap:11px;align-items:flex-start;font-size:12px}.activity-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-top:4px;flex-shrink:0}.activity-item small{display:block;color:var(--muted);margin-top:4px}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;white-space:nowrap}.table th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px;padding:12px 10px;border-bottom:1px solid var(--line)}.table td{padding:13px 10px;border-bottom:1px solid #edf1f5;font-size:12px}.table tr:last-child td{border-bottom:0}.product-cell{display:flex;align-items:center;gap:10px}.product-thumb{width:37px;height:37px;border-radius:8px;background:#edf4f8;display:grid;place-items:center;font-size:20px}.pill{display:inline-block;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:700;background:#e8f7f0;color:var(--green)}.pill.warn{background:#fff4df;color:var(--amber)}.pill.low{background:#fdeeee;color:var(--red)}.section{display:none}.section.active{display:block}.toolbar{display:flex;gap:9px;align-items:center;margin-bottom:15px;flex-wrap:wrap}.toolbar input,.toolbar select{border:1px solid var(--line);background:white;border-radius:8px;padding:10px 12px;font-size:12px;outline:none}.toolbar input{min-width:220px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.product-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}.product-art{height:130px;border-radius:9px;background:linear-gradient(135deg,#edf5fa,#e3eef5);display:grid;place-items:center;font-size:58px;margin-bottom:14px}.product-card h3{font-size:14px;margin:0 0 5px}.product-card p{font-size:11px;color:var(--muted);margin:0 0 13px}.product-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px}.price{font-size:16px;font-weight:800}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.field label{display:block;font-size:11px;font-weight:700;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font-size:12px}.field textarea{min-height:85px;resize:vertical}.field.full{grid-column:1/-1}.empty{padding:40px;text-align:center;color:var(--muted);font-size:13px}.notice{background:#eef7fb;border:1px solid #d5eaf3;border-radius:9px;padding:13px;font-size:12px;color:#315c72;margin-bottom:17px}.footer{font-size:10px;color:#8b99a7;text-align:center;padding:25px}.mobile-menu{display:none}
+@media(max-width:1000px){.sidebar{width:215px}.stats{grid-template-columns:repeat(2,1fr)}.grid-two{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.app{display:block}.sidebar{width:100%;padding:12px 14px}.brand{padding:2px 5px 10px}.nav{display:flex;overflow:auto;gap:4px}.nav-label,.sidebar-foot{display:none}.nav button{width:auto;white-space:nowrap;padding:9px;font-size:11px}.nav .ico{display:none}.topbar{height:58px;padding:0 15px}.search{width:145px}.content{padding:20px 14px}.page-head{align-items:center}.page-head h1{font-size:21px}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:21px}.cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+
+/* Responsive layout improvements */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+img, svg, canvas { max-width: 100%; }
+button, input, select, textarea { max-width: 100%; }
+.table-wrap { width: 100%; -webkit-overflow-scrolling: touch; }
+.table { min-width: 650px; }
+.nav { min-width: 0; }
+.content, .main { min-width: 0; }
+
+@media (max-width: 1100px) {
+  .sidebar { width: 220px; }
+  .topbar { padding: 0 22px; }
+  .content { padding: 24px 22px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-two { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .app { display: block; min-height: 100vh; }
+  .sidebar {
+    width: 100%;
+    padding: 12px 14px 10px;
+    position: relative;
+  }
+  .brand { padding: 2px 4px 12px; font-size: 18px; }
+  .brand-mark { width: 32px; height: 32px; }
+  .nav-label, .sidebar-foot { display: none; }
+  .nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0 5px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav button {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+    padding: 9px 11px;
+    margin: 0;
+    font-size: 11px;
+  }
+  .nav .ico { display: inline; width: auto; font-size: 13px; }
+  .main { width: 100%; }
+  .topbar {
+    height: auto;
+    min-height: 58px;
+    gap: 10px;
+    padding: 10px 14px;
+    position: sticky;
+  }
+  .crumb { font-size: 11px; white-space: nowrap; }
+  .top-right { gap: 8px; min-width: 0; }
+  .search { width: clamp(105px, 34vw, 180px); min-width: 0; padding: 8px 9px; }
+  .avatar { width: 31px; height: 31px; flex: 0 0 31px; }
+  .content { padding: 19px 13px; }
+  .page-head { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+  .page-head h1 { font-size: 22px; }
+  .sub { line-height: 1.5; }
+  .primary, .secondary { min-height: 40px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .stat { padding: 13px; min-width: 0; }
+  .stat-top { gap: 6px; font-size: 10px; }
+  .stat-icon { width: 28px; height: 28px; flex: 0 0 28px; }
+  .stat-value { font-size: 21px; overflow-wrap: anywhere; }
+  .grid-two { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .panel { padding: 14px; }
+  .panel-head { gap: 10px; align-items: flex-start; }
+  .panel-head h3 { line-height: 1.4; }
+  .chart { gap: 7px; height: 155px; }
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .product-card { padding: 15px; }
+  .product-art { height: 115px; }
+  .toolbar { align-items: stretch; }
+  .toolbar input, .toolbar select { width: 100%; min-width: 0; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .field.full { grid-column: auto; }
+  .notice { line-height: 1.5; }
+  .footer { padding: 20px 8px; line-height: 1.5; }
+}
+
+@media (max-width: 420px) {
+  .topbar { align-items: flex-start; flex-direction: column; }
+  .top-right { width: 100%; }
+  .search { flex: 1; width: 100%; }
+  .stats { gap: 8px; }
+  .stat { padding: 11px; }
+  .stat-value { font-size: 19px; }
+  .stat-top { font-size: 9px; }
+  .page-head h1 { font-size: 20px; }
+  .panel { padding: 12px; }
+  .chart { height: 135px; }
+  .month-labels { font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+
+
+.logout{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--ink)}
+.logout:hover{background:#f4f7fa}
+.badge{background:var(--cyan);color:#fff;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:700;margin-left:8px}
+.qty{display:inline-flex;align-items:center;gap:9px}.qty button{width:26px;height:26px;border:1px solid var(--line);background:#fff;border-radius:6px;font-weight:700}
+.sum{display:flex;justify-content:space-between;align-items:center;padding:16px 4px 0;font-size:15px;font-weight:800}
+.ok{background:#e8f7f0;border:1px solid #c5ead9;color:#0d6b4a;border-radius:9px;padding:14px;font-size:13px;margin-bottom:17px}
+.addbtn{margin-top:12px;width:100%}.addbtn:disabled{background:#c5cfd8;cursor:not-allowed}
+</style>
+<script>if(sessionStorage.getItem('lt_role')!=='admin')location.replace('login.html');</script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">⌖</div> LAXMI TRADERS</div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-page="products"><span class="ico">◎</span>Products</button>
+    <button data-page="inventory"><span class="ico">▤</span>Inventory</button>
+    <button data-page="orders"><span class="ico">▣</span>Orders & Enquiries</button>
+    <button data-page="customers"><span class="ico">♙</span>Customers</button>
+    <button data-page="service"><span class="ico">⚙</span>Service & Calibration</button>
+  </nav>
+  <div class="nav-label">MANAGEMENT</div>
+  <nav class="nav">
+    <button data-page="reports"><span class="ico">▥</span>Reports</button>
+    <button data-page="settings"><span class="ico">⚙</span>Settings</button>
+  </nav>
+  <div class="sidebar-foot">Precision tools. Reliable measurements.<br>© 2026 LAXMI TRADERS</div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;<b id="crumb">Dashboard</b></div><div class="top-right"><input class="search" id="globalSearch" placeholder="Search products, orders..."><div class="avatar">LT</div><button class="logout" onclick="logout()">Log out</button></div></header>
+<div class="content">
+<section class="section active" id="dashboard">
+  <div class="page-head"><div><div class="eyebrow">Overview</div><h1>Dashboard</h1><div class="sub">Welcome back. Here's what's happening with your instrument business.</div></div><button class="primary" onclick="showPage('orders')">＋ New enquiry</button></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-top">Total products <span class="stat-icon">◎</span></div><div class="stat-value" id="statProducts">8</div><div class="trend">Across 4 categories</div></div>
+    <div class="stat"><div class="stat-top">Inventory value <span class="stat-icon">₹</span></div><div class="stat-value">₹8.42L</div><div class="trend">↑ 8.4% this month</div></div>
+    <div class="stat"><div class="stat-top">Open enquiries <span class="stat-icon">✉</span></div><div class="stat-value" id="statEnquiries">12</div><div class="trend">4 require follow-up</div></div>
+    <div class="stat"><div class="stat-top">Service due <span class="stat-icon">⚙</span></div><div class="stat-value">6</div><div class="trend" style="color:var(--amber)">Upcoming calibration</div></div>
+  </div>
+  <div class="grid-two">
+    <div class="panel"><div class="panel-head"><h3>Sales overview</h3><small>Illustrative · Last 7 months</small></div><div class="chart" id="salesChart"></div><div class="month-labels"><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span></div></div>
+    <div class="panel"><div class="panel-head"><h3>Recent activity</h3><small>Latest updates</small></div><div class="activity">
+      <div class="activity-item"><span class="activity-dot"></span><div><b>New enquiry received</b><small>Auto level package · 18 minutes ago</small></div></div>
+      <div class="activity-item"><span class="activity-dot"></span><div><b>Calibration completed</b><small>AT-B4 auto level · Today, 11:20 AM</small></div></div>
+      <div class="activity-item"><span class="activity-dot"></span><div><b>Stock updated</b><small>Tripod stand · Today, 10:05 AM</small></div></div>
+      <div class="activity-item"><span class="activity-dot"></span><div><b>Order dispatched</b><small>Digital theodolite · Yesterday</small></div></div>
+    </div></div>
+  </div>
+  <div class="panel"><div class="panel-head"><h3>Low stock & popular products</h3><button class="secondary" onclick="showPage('inventory')">View inventory →</button></div><div class="table-wrap"><table class="table"><thead><tr><th>Product</th><th>SKU</th><th>Stock</th><th>Price</th><th>Status</th></tr></thead><tbody id="dashboardProducts"></tbody></table></div></div>
+</section>
+<section class="section" id="products">
+  <div class="page-head"><div><div class="eyebrow">Catalogue</div><h1>Products</h1><div class="sub">Manage surveying instruments, accessories and pricing.</div></div><button class="primary" onclick="addProduct()">＋ Add product</button></div>
+  <div class="toolbar"><input id="productSearch" placeholder="Search product name or SKU..." oninput="renderProducts()"><select id="categoryFilter" onchange="renderProducts()"><option value="">All categories</option><option>Auto Levels</option><option>Survey Instruments</option><option>Accessories</option><option>Measuring Tools</option></select></div>
+  <div class="cards" id="productCards"></div>
+</section>
+<section class="section" id="inventory">
+  <div class="page-head"><div><div class="eyebrow">Stock control</div><h1>Inventory</h1><div class="sub">Track available units and reorder levels.</div></div><button class="primary" onclick="adjustStock()">＋ Update stock</button></div>
+  <div class="notice">Inventory shown is sample data. Update quantities to reflect your actual warehouse stock.</div>
+  <div class="panel"><div class="table-wrap"><table class="table"><thead><tr><th>Product</th><th>SKU</th><th>Available</th><th>Reorder level</th><th>Stock status</th><th>Action</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></div>
+</section>
+<section class="section" id="orders">
+  <div class="page-head"><div><div class="eyebrow">Sales pipeline</div><h1>Orders & Enquiries</h1><div class="sub">Keep customer requests, quotations and order progress in one place.</div></div><button class="primary" onclick="newEnquiry()">＋ Add enquiry</button></div>
+  <div class="toolbar"><input id="orderSearch" placeholder="Search customer or item..." oninput="renderOrders()"><select id="orderStatus" onchange="renderOrders()"><option value="">All statuses</option><option>New</option><option>Quoted</option><option>Confirmed</option><option>Dispatched</option></select></div>
+  <div class="panel"><div class="table-wrap"><table class="table"><thead><tr><th>Reference</th><th>Customer</th><th>Requirement</th><th>Date</th><th>Value</th><th>Status</th></tr></thead><tbody id="orderRows"></tbody></table></div></div>
+</section>
+<section class="section" id="customers">
+  <div class="page-head"><div><div class="eyebrow">Relationships</div><h1>Customers</h1><div class="sub">A simple view of your customer contacts.</div></div><button class="primary" onclick="addCustomer()">＋ Add customer</button></div>
+  <div class="panel"><div class="table-wrap"><table class="table"><thead><tr><th>Customer</th><th>Contact</th><th>Location</th><th>Last enquiry</th><th>Type</th></tr></thead><tbody id="customerRows"></tbody></table></div></div>
+</section>
+<section class="section" id="service">
+  <div class="page-head"><div><div class="eyebrow">After-sales support</div><h1>Service & Calibration</h1><div class="sub">Record instrument servicing, calibration dates and warranty follow-ups.</div></div><button class="primary" onclick="addService()">＋ New service job</button></div>
+  <div class="notice">Calibration schedules below are examples. Confirm due dates and service requirements against each instrument's certificate and manufacturer guidance.</div>
+  <div class="panel"><div class="table-wrap"><table class="table"><thead><tr><th>Job ID</th><th>Instrument</th><th>Customer</th><th>Last calibration</th><th>Next due</th><th>Status</th></tr></thead><tbody id="serviceRows"></tbody></table></div></div>
+</section>
+<section class="section" id="reports">
+  <div class="page-head"><div><div class="eyebrow">Business insights</div><h1>Reports</h1><div class="sub">A snapshot of sales, stock and service activity.</div></div><button class="secondary" onclick="window.print()">Print report</button></div>
+  <div class="stats"><div class="stat"><div class="stat-top">Monthly sales</div><div class="stat-value">₹2.16L</div><div class="trend">Sample figure</div></div><div class="stat"><div class="stat-top">Orders fulfilled</div><div class="stat-value">28</div><div class="trend">Sample figure</div></div><div class="stat"><div class="stat-top">Return rate</div><div class="stat-value">1.8%</div><div class="trend">Sample figure</div></div><div class="stat"><div class="stat-top">Service jobs</div><div class="stat-value">14</div><div class="trend">Sample figure</div></div></div>
+  <div class="panel"><div class="panel-head"><h3>Suggested reports to track</h3></div><p class="sub">Sales by product/category · Monthly revenue · Stock movement · Low-stock and reorder report · Customer enquiry conversion · Calibration due list · Warranty and service history.</p></div>
+</section>
+<section class="section" id="settings">
+  <div class="page-head"><div><div class="eyebrow">Configuration</div><h1>Settings</h1><div class="sub">Basic business profile and website preferences.</div></div></div>
+  <div class="panel"><h3 style="margin-bottom:16px">Business profile</h3><div class="form-grid"><div class="field"><label>Business name</label><input value="LAXMI TRADERS"></div><div class="field"><label>Contact email</label><input placeholder="sales@yourbusiness.com"></div><div class="field"><label>Phone number</label><input placeholder="+91 XXXXX XXXXX"></div><div class="field"><label>GSTIN</label><input placeholder="Enter GSTIN"></div><div class="field full"><label>Business address</label><input placeholder="Shop / office address, city, state"></div></div><p style="margin-top:16px"><button class="primary" onclick="alert('Demo only: connect a backend to save business settings.')">Save settings</button></p></div>
+</section>
+<div class="footer">LAXMI TRADERS · Admin panel · Connect a backend before using for live business records.</div>
+</div></main></div>
+<script>
+let products=[
+{name:'Automatic Level AT-B4',sku:'AL-ATB4',category:'Auto Levels',price:12500,stock:14,reorder:5,icon:'🔭',desc:'Reliable automatic optical level for construction and levelling work.'},
+{name:'Automatic Level 32X',sku:'AL-32X',category:'Auto Levels',price:16800,stock:3,reorder:5,icon:'🔭',desc:'32× magnification with dependable compensator performance.'},
+{name:'Dumpy Level DL-28',sku:'SL-DL28',category:'Survey Instruments',price:9800,stock:8,reorder:4,icon:'📐',desc:'Traditional optical level for site levelling applications.'},
+{name:'Digital Theodolite DT-2',sku:'SI-DT02',category:'Survey Instruments',price:42500,stock:6,reorder:2,icon:'🎯',desc:'Electronic angle measurement for alignment and surveying.'},
+{name:'Aluminium Tripod Stand',sku:'AC-TR01',category:'Accessories',price:2400,stock:2,reorder:6,icon:'📏',desc:'Stable adjustable tripod for optical surveying instruments.'},
+{name:'Levelling Staff 5m',sku:'MT-LS05',category:'Measuring Tools',price:1250,stock:22,reorder:8,icon:'📏',desc:'Graduated staff for field levelling and height measurements.'},
+{name:'Prism Set',sku:'AC-PR10',category:'Accessories',price:3900,stock:9,reorder:3,icon:'🔺',desc:'Reflector prism accessory set for surveying applications.'},
+{name:'Laser Distance Meter',sku:'MT-LD40',category:'Measuring Tools',price:5600,stock:11,reorder:4,icon:'📡',desc:'Compact distance measurement tool for site work.'}
+];
+let orders=[
+{ref:'ENQ-1024',customer:'Aarav Construction',item:'Automatic Level AT-B4',date:'30 Oct 2026',value:'₹12,500',status:'New'},
+{ref:'ENQ-1023',customer:'Patel Surveyors',item:'Digital Theodolite DT-2',date:'29 Oct 2026',value:'₹42,500',status:'Quoted'},
+{ref:'ORD-1022',customer:'BuildRight Infra',item:'Levelling Staff 5m × 4',date:'28 Oct 2026',value:'₹5,000',status:'Confirmed'},
+{ref:'ORD-1021',customer:'Shreeji Developers',item:'Dumpy Level DL-28',date:'27 Oct 2026',value:'₹9,800',status:'Dispatched'}
+];
+let customers=[['Aarav Construction','+91 98765 43210','Ahmedabad','Today','Contractor'],['Patel Surveyors','+91 98765 43120','Vadodara','29 Oct 2026','Survey firm'],['BuildRight Infra','+91 98765 43010','Surat','28 Oct 2026','Contractor'],['Shreeji Developers','+91 98765 43990','Anand','27 Oct 2026','Developer']];
+let services=[['SRV-301','Auto Level AT-B4','Patel Surveyors','12 Apr 2026','12 Apr 2027','Scheduled'],['SRV-302','Dumpy Level DL-28','Aarav Construction','20 Oct 2025','20 Oct 2026','Due soon'],['SRV-303','Digital Theodolite DT-2','BuildRight Infra','05 Jun 2026','05 Jun 2027','Completed']];
+const money=n=>'₹'+n.toLocaleString('en-IN');
+
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:d}catch(e){return d}}
+products=load('lt_products',products);orders=load('lt_orders',orders);customers=load('lt_customers',customers);services=load('lt_services',services);
+function save(){try{localStorage.setItem('lt_products',JSON.stringify(products));localStorage.setItem('lt_orders',JSON.stringify(orders));localStorage.setItem('lt_customers',JSON.stringify(customers));localStorage.setItem('lt_services',JSON.stringify(services))}catch(e){}}
+function logout(){sessionStorage.clear();location.replace('login.html')}
+function showPage(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=document.querySelector(`[data-page="${id}"]`).textContent.trim();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('salesChart').innerHTML=[42,58,48,75,63,88,72].map(v=>`<div class="bar-wrap"><div class="bar" style="height:${v}%"></div></div>`).join('');
+function status(s){return `<span class="pill ${s==='New'||s==='Due soon'?'warn':s==='Low stock'?'low':''}">${s}</span>`}
+function renderDashboard(){document.getElementById('dashboardProducts').innerHTML=products.slice(0,5).map(p=>`<tr><td><div class="product-cell"><span class="product-thumb">${p.icon}</span><b>${p.name}</b></div></td><td>${p.sku}</td><td>${p.stock}</td><td>${money(p.price)}</td><td>${status(p.stock<=p.reorder?'Low stock':'In stock')}</td></tr>`).join('');document.getElementById('statProducts').textContent=products.length}
+function renderProducts(){let q=(document.getElementById('productSearch')?.value||'').toLowerCase(),c=document.getElementById('categoryFilter')?.value||'';let list=products.filter(p=>(p.name.toLowerCase().includes(q)||p.sku.toLowerCase().includes(q))&&(!c||p.category===c));document.getElementById('productCards').innerHTML=list.map(p=>`<article class="product-card"><div class="product-art">${p.icon}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="product-meta"><span class="price">${money(p.price)}</span>${status(p.stock<=p.reorder?'Low stock':'In stock')}</div><p style="margin-top:12px">SKU: ${p.sku} · ${p.stock} units available</p></article>`).join('')||'<div class="empty">No matching products found.</div>'}
+function renderInventory(){document.getElementById('inventoryRows').innerHTML=products.map((p,i)=>`<tr><td><b>${p.name}</b></td><td>${p.sku}</td><td>${p.stock}</td><td>${p.reorder}</td><td>${status(p.stock<=p.reorder?'Low stock':'In stock')}</td><td><button class="secondary" onclick="changeStock(${i})">Adjust</button></td></tr>`).join('')}
+function renderOrders(){let q=(document.getElementById('orderSearch')?.value||'').toLowerCase(),s=document.getElementById('orderStatus')?.value||'';document.getElementById('orderRows').innerHTML=orders.filter(o=>(o.customer+o.item+o.ref).toLowerCase().includes(q)&&(!s||o.status===s)).map(o=>`<tr><td><b>${o.ref}</b></td><td>${o.customer}</td><td>${o.item}</td><td>${o.date}</td><td>${o.value}</td><td>${status(o.status)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No matching enquiries.</td></tr>';document.getElementById('statEnquiries').textContent=orders.filter(o=>o.status==='New'||o.status==='Quoted').length}
+function renderCustomers(){document.getElementById('customerRows').innerHTML=customers.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td><td>${c[4]}</td></tr>`).join('')}
+function renderServices(){document.getElementById('serviceRows').innerHTML=services.map(s=>`<tr>${s.slice(0,5).map((v,i)=>`<td>${i===0?'<b>'+v+'</b>':v}</td>`).join('')}<td>${status(s[5])}</td></tr>`).join('')}
+function addProduct(){let name=prompt('Product name?');if(!name)return;let price=Number(prompt('Price in INR?','10000'));let stock=Number(prompt('Opening stock?','1'));products.push({name,sku:'NEW-'+(products.length+1),category:'Survey Instruments',price,stock,reorder:2,icon:'📦',desc:'New product. Add full specifications before publishing.'});renderAll();showPage('products')}
+function changeStock(i){let n=Number(prompt('Enter new available stock quantity:',products[i].stock));if(Number.isFinite(n)&&n>=0){products[i].stock=n;renderAll()}}
+function adjustStock(){let sku=prompt('Enter product SKU to update:');let i=products.findIndex(p=>p.sku.toLowerCase()===String(sku).toLowerCase());if(i<0){alert('SKU not found.');return}changeStock(i)}
+function newEnquiry(){let customer=prompt('Customer / company name?');if(!customer)return;let item=prompt('Required instrument?','Automatic Level AT-B4')||'General enquiry';orders.unshift({ref:'ENQ-'+(1025+orders.length),customer,item,date:new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}),value:'To be quoted',status:'New'});renderOrders();showPage('orders')}
+function addCustomer(){let n=prompt('Customer / company name?');if(!n)return;customers.unshift([n,prompt('Phone number?')||'—',prompt('City?')||'—','Today','New']);renderCustomers()}
+function addService(){let id='SRV-'+(304+services.length);let instrument=prompt('Instrument / model?');if(!instrument)return;let customer=prompt('Customer name?')||'Walk-in';services.unshift([id,instrument,customer,'Pending','To be scheduled','Scheduled']);renderServices()}
+function renderAll(){renderDashboard();renderProducts();renderInventory();renderOrders();renderCustomers();renderServices()}
+document.getElementById('globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){document.getElementById('productSearch').value=e.target.value;showPage('products');renderProducts()}});
+['renderAll','renderOrders','renderCustomers','renderServices'].forEach(n=>{const f=window[n];window[n]=function(){f();save()}});
+renderAll();
+</script>
+</body></html>

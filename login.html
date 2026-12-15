@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | LAXMI TRADERS</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--cyan:#24a6c7;--ink:#182536;--muted:#6c7b8b;--line:#e5ebf1;--bg:#f4f7fa;--red:#d14e4e}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--navy);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);display:grid;place-items:center;padding:20px}
+button,input{font:inherit}
+.card{width:100%;max-width:380px;background:#fff;border-radius:16px;padding:30px 26px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.brand{display:flex;align-items:center;justify-content:center;gap:11px;font-weight:800;letter-spacing:1px;font-size:18px;margin-bottom:6px}
+.brand i{font-style:normal;width:35px;height:35px;border-radius:10px;background:linear-gradient(135deg,#36c0d7,#1769aa);display:grid;place-items:center;color:#fff;font-size:19px}
+.sub{text-align:center;color:var(--muted);font-size:12px;margin-bottom:22px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:10px;padding:4px;margin-bottom:18px}
+.tabs button{border:0;background:none;padding:10px;border-radius:8px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+label{display:block;font-size:11px;font-weight:700;margin:0 0 6px}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:13px;margin-bottom:14px}
+input:focus{outline:2px solid #bfe1ee;border-color:var(--cyan)}
+.go{width:100%;border:0;border-radius:8px;background:var(--blue);color:#fff;padding:13px;font-weight:700;font-size:13px;cursor:pointer}
+.go:hover{background:#0f568e}
+.back{display:block;text-align:center;margin-top:16px;font-size:12px;color:var(--blue);text-decoration:none;font-weight:600}
+.err{color:var(--red);font-size:12px;min-height:18px;margin:-4px 0 10px}
+</style>
+<script>
+var r=sessionStorage.getItem('lt_role');
+if(r==='admin')location.replace('admin.html');else if(r==='customer')location.replace('index.html');
+</script>
+</head>
+<body>
+
+<form class="card" id="f" autocomplete="off">
+  <div class="brand"><i>⌖</i>LAXMI TRADERS</div>
+  <div class="sub" id="sub">Sign in to place your order</div>
+  <div class="tabs"><button type="button" id="tc" class="on" onclick="setRole('customer')">Customer</button><button type="button" id="ta" onclick="setRole('admin')">Admin</button></div>
+  <label for="u">Username</label><input id="u" required autocapitalize="none">
+  <label for="p">Password</label><input id="p" type="password" required>
+  <div class="err" id="err"></div>
+  <button class="go" type="submit">Sign in</button>
+  <a class="back" href="index.html">← Back to website</a>
+</form>
+<script>
+/* DEMO LOGINS - checked in the browser only. Change these before going live,
+   and use a real server login for real security. Add more customers by adding rows. */
+var USERS=[
+ {user:'admin',pass:'admin123',role:'admin',name:'Admin'},
+ {user:'customer',pass:'customer123',role:'customer',name:'Customer'}
+];
+var role='customer',q=new URLSearchParams(location.search);
+if(q.get('role')==='admin'){setTimeout(function(){setRole('admin')},0)}
+function setRole(x){role=x;document.getElementById('tc').className=x==='customer'?'on':'';document.getElementById('ta').className=x==='admin'?'on':'';document.getElementById('err').textContent='';document.getElementById('sub').textContent=x==='admin'?'Staff sign in':'Sign in to place your order'}
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('p').value;
+ var m=USERS.filter(function(x){return x.user===u&&x.pass===p&&x.role===role})[0];
+ if(!m){document.getElementById('err').textContent='Incorrect username or password for '+role+' login.';return}
+ sessionStorage.setItem('lt_role',m.role);sessionStorage.setItem('lt_user',m.name);
+ location.replace(m.role==='admin'?'admin.html':(q.get('next')==='checkout'?'index.html#checkout':'index.html'))});
+</script>
+</body></html>
